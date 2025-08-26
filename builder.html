@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولّد المواقع التعريفية | أنشئ موقعك برابط مباشر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+        h1 {
+            text-align: center;
+            color: #8A2BE2;
+            margin-bottom: 15px;
+        }
+        p.subtitle {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 35px;
+            color: #666;
+        }
+        .form-group { margin-bottom: 20px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        input[type="text"], input[type="url"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8A2BE2;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #8A2BE2, #FF007F);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(138, 43, 226, 0.3);
+        }
+        #status {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            word-wrap: break-word;
+        }
+        #status.success {
+            background-color: #e0f8e9;
+            color: #008a3e;
+            display: block;
+        }
+        #status.error {
+            background-color: #fde2e2;
+            color: #c91c1c;
+            display: block;
+        }
+        #status input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #008a3e;
+            border-radius: 5px;
+            text-align: left;
+            direction: ltr;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>مولّد المواقع التعريفية</h1>
+        <p class="subtitle">املأ بياناتك، اضغط على الزر، واحصل على رابط مباشر لموقعك لمشاركته مع الجميع.</p>
+        
+        <form id="portfolio-form">
+            <!-- Basic Info -->
+            <div class="form-group">
+                <label for="name">الاسم أو العلامة التجارية</label>
+                <input type="text" id="name" required placeholder="مثال: بصمة مبتكر" value="بصمة مبتكر">
+            </div>
+            <div class="form-group">
+                <label for="description">الوصف (افصل بين الجمل بفاصلة ,)</label>
+                <input type="text" id="description" required placeholder="إبداع بصري, تصاميم خالدة" value="إبداع بصري, تصاميم خالدة, هويات ناجحة">
+            </div>
+            <div class="form-group">
+                <label for="logo">رابط الشعار (Logo URL)</label>
+                <input type="url" id="logo" required placeholder="https://example.com/logo.png" value="https://i.postimg.cc/yNZMj7Vg/IMG-20250822-WA0001.jpg">
+            </div>
+
+            <!-- Services -->
+            <div class="form-group">
+                <label for="services">الخدمات (كل خدمة ووصفها في سطر، افصل بينهما بـ | )</label>
+                <textarea id="services" required placeholder="تصميم الشعارات | نصنع شعارات فريدة.&#10;تصميم منتجات | نزيد تفاعل جمهورك.">تصميم الشعارات | نصنع شعارات فريدة تعبر عن هوية علامتك التجارية.
+تصميم منتجات اعلانية | تصميم منتجات اعلانية متكاملةتزيد من تفاعل جمهورك.
+بوسترات التخرج | بوستات تهنئة التخرج تترك انطباعًا دائمًا.
+تصميم سندات تجارية | كروت، فواتير، بروشورات، وكل ما تحتاجه للطباعة.
+بوسترات الزفاف | دعوات زفاف وتهاني بتصاميم عصرية ومبتكرة.
+تصميم اكياس اعلانية | تصميم عبوات وأكياس إعلانية تجذب الأنظار.</textarea>
+            </div>
+
+            <!-- Portfolio -->
+            <div class="form-group">
+                <label for="portfolio">معرض الأعمال (كل صورة وعنوانها في سطر، افصل بينهما بـ | )</label>
+                <textarea id="portfolio" required placeholder="https://.../img1.jpg | عنوان الصورة 1&#10;https://.../img2.jpg | عنوان الصورة 2">https://i.postimg.cc/yYd3d8Xz/IMG-20250822-WA0003.jpg | شعارات علامتك التجارية
+https://i.postimg.cc/3wDgwxhw/IMG-20250822-WA0006.jpg | بوسترات الزفاف
+https://i.postimg.cc/YC6nCRzV/IMG-20250822-WA0012.jpg | تصميم منتجات
+https://i.postimg.cc/pdTPQmr2/IMG-20250822-WA0002.jpg | شعارات ابداعية
+https://i.postimg.cc/HkzNt38M/IMG-20250822-WA0004.jpg | بوستر تهنئة
+https://i.postimg.cc/d38FQdH9/IMG-20250822-WA0018.jpg | بوستر زفاف</textarea>
+            </div>
+
+            <!-- Social Links -->
+            <div class="form-group">
+                <label for="whatsapp">رابط واتساب</label>
+                <input type="url" id="whatsapp" placeholder="https://wa.me/..." value="https://wa.me/967775057090">
+            </div>
+            <div class="form-group">
+                <label for="telegram">رابط تلجرام</label>
+                <input type="url" id="telegram" placeholder="https://t.me/..." value="https://t.me/bm_pro1">
+            </div>
+            <div class="form-group">
+                <label for="instagram">رابط انستغرام</label>
+                <input type="url" id="instagram" placeholder="https://instagram.com/..." value="https://www.instagram.com/bm_pro1?igsh=YzljYTk1ODg3Zg==">
+            </div>
+            
+            <button type="submit" class="btn">أنشئ رابط موقعي الآن</button>
+        </form>
+        <div id="status"></div>
+    </div>
+
+    <script>
+    document.getElementById('portfolio-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const statusDiv = document.getElementById('status');
+
+        try {
+            // 1. جمع البيانات من الفورم
+            const data = {
+                name: document.getElementById('name').value,
+                description: document.getElementById('description').value,
+                logo: document.getElementById('logo').value,
+                services: document.getElementById('services').value,
+                portfolio: document.getElementById('portfolio').value,
+                social: {
+                    whatsapp: document.getElementById('whatsapp').value,
+                    telegram: document.getElementById('telegram').value,
+                    instagram: document.getElementById('instagram').value,
+                }
+            };
+
+            // 2. تحويل كائن البيانات إلى سلسلة JSON
+            const jsonString = JSON.stringify(data);
+
+            // 3. ضغط وتشفير السلسلة لتكون صالحة للاستخدام في الرابط
+            const compressedData = btoa(encodeURIComponent(jsonString));
+
+            // 4. إنشاء الرابط النهائي
+            //    ملاحظة: يجب استبدال "viewer.html" بالرابط الفعلي لصفحة العرض بعد رفعها.
+            const viewerUrl = 'viewer.html'; // أو الرابط الكامل: https://your-username.github.io/your-repo/viewer.html
+            const finalLink = `${viewerUrl}#${compressedData}`;
+            
+            // 5. عرض الرابط للمستخدم
+            statusDiv.className = 'success';
+            statusDiv.innerHTML = `
+                <p>تم إنشاء رابط موقعك بنجاح!</p>
+                <p>انسخ الرابط التالي وشاركه مع من تريد:</p>
+                <input type="text" value="${finalLink}" readonly onclick="this.select()">
+            `;
+            
+        } catch (error) {
+            statusDiv.className = 'error';
+            statusDiv.textContent = 'حدث خطأ. تأكد من أن جميع الحقول مملوءة بشكل صحيح.';
+            console.error("Generation Error:", error);
+        }
+    });
+    </script>
+</body>
+</html>
